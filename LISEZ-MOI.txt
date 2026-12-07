@@ -1,0 +1,20 @@
+MON MENU – première maquette installable
+
+Contenu :
+- index.html : application
+- manifest.webmanifest : informations d'installation
+- sw.js : cache hors ligne
+- icon.svg : icône
+
+Pour tester :
+1. Décompresser le dossier.
+2. Héberger le contenu sur un hébergement HTTPS (par exemple GitHub Pages).
+3. Ouvrir l'adresse sur Android ou iPhone.
+4. Android : menu du navigateur > Installer l'application / Ajouter à l'écran d'accueil.
+5. iPhone : Safari > bouton Partager > Sur l'écran d'accueil.
+
+Important :
+- Cette maquette enregistre les menus sur l'appareil utilisé.
+- L'espace éducateur est une protection de démonstration (code 2468), pas une sécurité adaptée à des données sensibles.
+- Pour que les changements des éducateurs soient automatiquement visibles sur tous les téléphones, il faudra ajouter une base de données en ligne et un vrai accès éducateur.
+- La lecture vocale dépend de la voix française disponible sur le téléphone.
