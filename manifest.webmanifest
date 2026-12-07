@@ -1,17 +1,1 @@
-{
-  "name": "Mon Menu – Centre d'Habitat Sornac",
-  "short_name": "Mon Menu",
-  "start_url": "./",
-  "display": "standalone",
-  "background_color": "#f4f7f4",
-  "theme_color": "#176b50",
-  "description": "Consulter et écouter les menus de la semaine.",
-  "icons": [
-    {
-      "src": "icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
-  ]
-}
+{"name":"MON MENU","short_name":"MON MENU","start_url":"./","display":"standalone","background_color":"#eef4ff","theme_color":"#0757b8","icons":[]}

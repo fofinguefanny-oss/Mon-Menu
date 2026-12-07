@@ -1,20 +1,7 @@
-MON MENU – première maquette installable
+MON MENU – VERSION 2 (semaine Elior du 2 au 8 février 2026)
 
-Contenu :
-- index.html : application
-- manifest.webmanifest : informations d'installation
-- sw.js : cache hors ligne
-- icon.svg : icône
+Cette version ajoute les menus du midi et du soir, la navigation par date, des photos d’illustration et la lecture vocale.
 
-Pour tester :
-1. Décompresser le dossier.
-2. Héberger le contenu sur un hébergement HTTPS (par exemple GitHub Pages).
-3. Ouvrir l'adresse sur Android ou iPhone.
-4. Android : menu du navigateur > Installer l'application / Ajouter à l'écran d'accueil.
-5. iPhone : Safari > bouton Partager > Sur l'écran d'accueil.
+IMPORTANT : les photos chargées par le prototype sont des photos d’illustration provenant d’un service externe et peuvent ne pas représenter exactement le plat. Une connexion Internet est nécessaire pour les afficher. Pour une utilisation finale en établissement, il faudra choisir/valider des photos exactes et les intégrer localement.
 
-Important :
-- Cette maquette enregistre les menus sur l'appareil utilisé.
-- L'espace éducateur est une protection de démonstration (code 2468), pas une sécurité adaptée à des données sensibles.
-- Pour que les changements des éducateurs soient automatiquement visibles sur tous les téléphones, il faudra ajouter une base de données en ligne et un vrai accès éducateur.
-- La lecture vocale dépend de la voix française disponible sur le téléphone.
+Pour mettre à jour GitHub : décompresser l’archive, ouvrir le dépôt mon-menu, supprimer/remplacer les anciens fichiers à la racine en téléversant les nouveaux fichiers, puis Commit changes. Attendre la mise à jour GitHub Pages et actualiser la page. Si l’ancienne version reste affichée, faire un rechargement forcé (Ctrl+F5) ou vider le cache du site.

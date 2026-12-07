@@ -1,144 +1,50 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#176b50">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Mon Menu</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0757b8"><link rel="manifest" href="manifest.webmanifest">
+<title>MON MENU</title>
 <style>
-:root{--green:#176b50;--green2:#e8f4ee;--ink:#18342b;--cream:#fffaf0;--orange:#f4a340;--blue:#eaf3ff}
-*{box-sizing:border-box} body{margin:0;font-family:Arial, sans-serif;background:#f4f7f4;color:var(--ink)}
-header{background:var(--green);color:white;padding:22px 16px 18px;text-align:center}
-header .logo{font-size:42px} header h1{font-size:30px;margin:4px 0} header p{margin:0;font-size:16px}
-main{max-width:760px;margin:auto;padding:16px}
-h2{font-size:23px;margin:10px 0 14px}
-.days{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.day{border:0;border-radius:18px;padding:12px 4px;background:white;box-shadow:0 2px 7px #0001;color:var(--ink);font-weight:bold;min-height:94px;cursor:pointer}
-.day .num{display:block;font-size:27px;color:var(--green)} .day .pic{display:block;font-size:26px;margin:2px}
-.day.active{outline:4px solid var(--orange);background:#fff5e5}
-.meal-tabs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
-.tab{border:0;border-radius:18px;padding:16px 8px;font-size:22px;font-weight:bold;background:var(--blue);color:#18334d;cursor:pointer}
-.tab.active{background:#ffedcf;outline:3px solid var(--orange)}
-.meal-card{background:white;border-radius:22px;padding:20px;box-shadow:0 2px 9px #0001}
-.meal-card h3{font-size:24px;margin:0 0 14px}
-.dish{display:flex;align-items:center;gap:12px;padding:12px 8px;border-bottom:1px solid #edf0ed;font-size:21px;line-height:1.25}
-.dish:last-child{border:0}.dish .emoji{font-size:30px;min-width:42px;text-align:center}
-.listen{width:100%;margin-top:16px;border:0;border-radius:18px;background:var(--green);color:white;font-size:21px;font-weight:bold;padding:18px;cursor:pointer}
-.listen small{display:block;font-size:14px;font-weight:normal;margin-top:5px}
-.actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
-.secondary{border:2px solid var(--green);background:white;color:var(--green);border-radius:14px;padding:12px 14px;font-weight:bold;font-size:15px;cursor:pointer}
-.admin{background:#fff;border-radius:18px;padding:16px;margin-top:22px;border:1px solid #dce8df}
-.admin h2{margin-top:0}.admin label{display:block;font-weight:bold;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #b9c9bf;border-radius:10px;font-size:16px}
-textarea{min-height:66px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.admin button{margin-top:12px}
-.hidden{display:none!important}.hint{font-size:14px;color:#52675d;line-height:1.4}
-footer{text-align:center;color:#60736a;font-size:13px;padding:20px}
-@media(max-width:420px){.days{grid-template-columns:repeat(4,1fr);gap:7px}.day{min-height:82px}.day .num{font-size:23px}.day .pic{font-size:22px}.dish{font-size:19px}}
-</style>
-</head>
+:root{--blue:#0757b8;--navy:#12396b;--yellow:#ffcf35;--green:#159b43;--bg:#eef4ff;--ink:#12284b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header{background:var(--blue);color:white;text-align:center;padding:18px 12px 14px;box-shadow:0 3px 8px #0002}h1{font-size:clamp(2rem,7vw,3rem);margin:0;font-weight:900}header p{font-size:1.05rem;margin:4px 0 0}
+main{max-width:980px;margin:auto;padding:14px}.section-title{text-align:center;font-size:1.35rem;font-weight:900;margin:12px 0}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{border:3px solid #b9c9e2;border-radius:15px;background:white;min-height:68px;font-size:1rem;font-weight:900;color:var(--blue);cursor:pointer}.day span{display:block;font-size:1.5rem}.day.active{background:var(--yellow);border-color:#e4ad00;color:#142c52}
+.meals{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}.meal{border:0;border-radius:20px;padding:17px 8px;font-size:clamp(1.3rem,4vw,2rem);font-weight:900;color:white;cursor:pointer;box-shadow:0 4px 0 #0002}.meal.active{outline:5px solid white;box-shadow:0 0 0 8px #0757b8}.lunch{background:#0878df}.dinner{background:#153d75}
+#mealHeading{text-align:center;background:var(--yellow);border-radius:16px;padding:12px;font-size:1.6rem;font-weight:900;margin:12px 0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.dish{background:white;border:2px solid #d5e0f0;border-radius:16px;overflow:hidden;box-shadow:0 2px 6px #0001}.dish img{width:100%;height:175px;object-fit:cover;display:block;background:#dce7f5}.dish .name{padding:12px 9px;text-align:center;font-size:1.2rem;font-weight:900;min-height:60px;display:flex;align-items:center;justify-content:center}.kind{font-size:.78rem;color:#52647e;text-align:center;text-transform:uppercase;letter-spacing:.06em;padding-top:8px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:18px 0}.action{border:0;border-radius:18px;padding:16px 22px;font-size:1.15rem;font-weight:900;cursor:pointer}.listen{background:#b9e1ff;color:#073b83}.home{background:var(--green);color:white}.foot{text-align:center;color:#50627a;font-size:.85rem;padding:10px 0 22px}
+@media(max-width:520px){main{padding:10px}.days{gap:4px}.day{min-height:58px;font-size:.78rem;border-width:2px}.day span{font-size:1.2rem}.dish img{height:135px}.dish .name{font-size:1rem;min-height:58px}.meal{padding:15px 4px}}
+</style></head>
 <body>
-<header><div class="logo">🍽️</div><h1>MON MENU</h1><p>Qu'est-ce que je mange aujourd'hui ?</p></header>
+<header><h1>🍽️ MON MENU</h1><p>Du 2 au 8 février 2026</p></header>
 <main>
-  <h2>Choisis ton jour</h2>
-  <div class="days" id="days"></div>
-  <div class="meal-tabs">
-    <button class="tab active" id="midiBtn" onclick="setMeal('midi')">☀️ MIDI</button>
-    <button class="tab" id="soirBtn" onclick="setMeal('soir')">🌙 SOIR</button>
-  </div>
-  <section class="meal-card" aria-live="polite">
-    <h3 id="mealTitle">Mon repas du lundi midi</h3>
-    <div id="dishes"></div>
-    <button class="listen" onclick="speakMenu()">🔊 ÉCOUTER MON MENU<small>Appuie ici pour entendre le repas</small></button>
-    <div class="actions">
-      <button class="secondary" onclick="stopSpeech()">⏹ Arrêter la lecture</button>
-      <button class="secondary" onclick="speakMenu(true)">🐢 Réécouter doucement</button>
-    </div>
-  </section>
-  <section class="admin">
-    <h2>🔒 Espace éducateur</h2>
-    <p class="hint">Les menus enregistrés ici restent sur cet appareil dans cette première maquette. Pour les partager automatiquement entre tous les téléphones, il faudra ensuite connecter une base de données en ligne.</p>
-    <div id="login">
-      <label for="pin">Code éducateur</label>
-      <input id="pin" type="password" inputmode="numeric" placeholder="Code à 4 chiffres">
-      <button class="secondary" onclick="login()">Ouvrir l'espace éducateur</button>
-      <p class="hint">Code provisoire de démonstration : 2468 (à changer avant utilisation réelle).</p>
-    </div>
-    <div id="editor" class="hidden">
-      <div class="row">
-        <div><label for="editDay">Jour</label><select id="editDay"></select></div>
-        <div><label for="editMeal">Repas</label><select id="editMeal"><option value="midi">Midi</option><option value="soir">Soir</option></select></div>
-      </div>
-      <label for="starter">Entrée</label><input id="starter" placeholder="Ex. Salade de lentilles vinaigrette">
-      <label for="mainDish">Plat</label><input id="mainDish" placeholder="Ex. Steak haché">
-      <label for="sideDish">Accompagnement</label><input id="sideDish" placeholder="Ex. Haricots beurre persillés">
-      <label for="dessert">Dessert</label><input id="dessert" placeholder="Ex. Liégeois vanille">
-      <button class="listen" onclick="saveMeal()">💾 ENREGISTRER CE REPAS</button>
-      <div class="actions">
-        <button class="secondary" onclick="exportData()">⬇️ Exporter les menus</button>
-        <button class="secondary" onclick="document.getElementById('importFile').click()">⬆️ Importer des menus</button>
-        <button class="secondary" onclick="logout()">Fermer l'espace</button>
-      </div>
-      <input class="hidden" type="file" id="importFile" accept="application/json" onchange="importData(event)">
-    </div>
-  </section>
+<div class="section-title">CHOISIS LE JOUR</div><div class="days" id="days"></div>
+<div class="section-title">CHOISIS TON REPAS</div><div class="meals"><button class="meal lunch active" id="lunch">☀️ MIDI</button><button class="meal dinner" id="dinner">🌙 SOIR</button></div>
+<div id="mealHeading">LUNDI · MIDI</div><div class="cards" id="cards"></div>
+<div class="actions"><button class="action listen" id="listen">🔊 ÉCOUTER LE MENU</button><button class="action home" id="home">⌂ ACCUEIL</button></div>
+<div class="foot">Photos d’illustration pour cette maquette. Les photos exactes des plats pourront être ajoutées ensuite.</div>
 </main>
-<footer>Mon Menu – Maquette de démonstration pour le Centre d'Habitat Sornac</footer>
 <script>
-const days = [
- {id:'lundi',name:'LUNDI',icon:'🌞',num:'1'},
- {id:'mardi',name:'MARDI',icon:'🌼',num:'2'},
- {id:'mercredi',name:'MERCREDI',icon:'🐻',num:'3'},
- {id:'jeudi',name:'JEUDI',icon:'🌳',num:'4'},
- {id:'vendredi',name:'VENDREDI',icon:'🐟',num:'5'},
- {id:'samedi',name:'SAMEDI',icon:'🎈',num:'6'},
- {id:'dimanche',name:'DIMANCHE',icon:'🏡',num:'7'}
+const week=[
+{name:'Lundi',date:'02',midi:['Salade de lentilles vinaigrette','Steak haché','Haricots beurre persillés','Liégeois vanille'],soir:['Potage','Crêpes jambon fromage','Coquillettes','Yaourt aromatisé']},
+{name:'Mardi',date:'03',midi:['Rillette canard','Couscous poulet merguez','Fruits de saison'],soir:['Potage','Raviolis ricotta','Salade verte','Crème caramel']},
+{name:'Mercredi',date:'04',midi:['Courgette râpée','Escalope de poulet sauce champignons','Riz','Crêpes'],soir:['Potage','Chipolatas','Poêlée de courgettes','Cocktail de fruits']},
+{name:'Jeudi',date:'05',midi:['Céleri rémoulade','Hachis Parmentier','Salade verte','Bûche du Pilat','Compote pomme ananas'],soir:['Potage','Pâtes carbonara','Entremet pistache']},
+{name:'Vendredi',date:'06',midi:['Endives au Salakis','Filet de lieu frit','Épinard à la béchamel','Fromage blanc au marron'],soir:['Potage','Boulettes de bœuf sauce tomate','Semoule','Fruits de saison']},
+{name:'Samedi',date:'07',midi:['Surimi mayonnaise','Escalope de veau hachée','Farçade','Beignet framboise'],soir:['Potage','Cordon bleu','Purée d’haricots verts','Yaourt sucré']},
+{name:'Dimanche',date:'08',midi:['Pâté en croûte','Cuisse de poulet','P.d.t. au four','Saint-Paulin','Mousse café'],soir:['Velouté de cresson','Raviolis','Salade verte','Crème vanille']}
 ];
-const defaults = {};
-days.forEach(d=>defaults[d.id]={midi:['','','',''],soir:['','','','']});
-defaults.lundi.midi=['Salade de lentilles vinaigrette','Steak haché','Haricots beurre persillés','Liégeois vanille'];
-let menus=loadMenus(), selectedDay='lundi', selectedMeal='midi';
-function loadMenus(){try{return JSON.parse(localStorage.getItem('monMenuData'))||defaults}catch(e){return defaults}}
-function saveStore(){localStorage.setItem('monMenuData',JSON.stringify(menus))}
-function renderDays(){
- document.getElementById('days').innerHTML=days.map(d=>`<button class="day ${d.id===selectedDay?'active':''}" onclick="selectDay('${d.id}')"><span class="num">${d.num}</span><span class="pic">${d.icon}</span><span>${d.name}</span></button>`).join('');
-}
-function selectDay(id){selectedDay=id;renderDays();renderMeal()}
-function setMeal(meal){selectedMeal=meal;document.getElementById('midiBtn').classList.toggle('active',meal==='midi');document.getElementById('soirBtn').classList.toggle('active',meal==='soir');renderMeal()}
-function getItems(){return (menus[selectedDay]&&menus[selectedDay][selectedMeal])||['','','','']}
-function renderMeal(){
- const d=days.find(x=>x.id===selectedDay), meal=selectedMeal==='midi'?'midi':'soir';
- document.getElementById('mealTitle').textContent='Mon repas du '+d.name.toLowerCase()+' '+meal;
- const labels=['Entrée','Plat','Accompagnement','Dessert'], icons=['🥗','🍽️','🥕','🍮'];
- const items=getItems();
- document.getElementById('dishes').innerHTML=items.map((v,i)=>`<div class="dish"><span class="emoji">${icons[i]}</span><span>${v||'Pas de menu renseigné'}</span></div>`).join('');
-}
-function speakMenu(slow=false){
- stopSpeech();
- if(!('speechSynthesis' in window)){alert("La lecture vocale n'est pas disponible sur ce téléphone.");return}
- const d=days.find(x=>x.id===selectedDay), items=getItems().filter(Boolean);
- const textToRead='Menu du '+d.name.toLowerCase()+' '+selectedMeal+'. '+(items.length?items.join('. '):'Le menu n’est pas encore renseigné.');
- const u=new SpeechSynthesisUtterance(textToRead);u.lang='fr-FR';u.rate=slow?0.72:0.86;u.pitch=1;window.speechSynthesis.speak(u);
-}
-function stopSpeech(){if('speechSynthesis' in window)window.speechSynthesis.cancel()}
-function login(){if(document.getElementById('pin').value==='2468'){document.getElementById('login').classList.add('hidden');document.getElementById('editor').classList.remove('hidden');fillEditor()}else alert('Code incorrect.')}
-function logout(){document.getElementById('login').classList.remove('hidden');document.getElementById('editor').classList.add('hidden');document.getElementById('pin').value=''}
-function fillEditor(){
- document.getElementById('editDay').innerHTML=days.map(d=>`<option value="${d.id}">${d.name}</option>`).join('');
- document.getElementById('editDay').value=selectedDay;document.getElementById('editMeal').value=selectedMeal;loadEditorFields();
-}
-function loadEditorFields(){const arr=(menus[document.getElementById('editDay').value]||{})[document.getElementById('editMeal').value]||['','','',''];['starter','mainDish','sideDish','dessert'].forEach((id,i)=>document.getElementById(id).value=arr[i]||'')}
-document.getElementById('editDay').addEventListener('change',loadEditorFields);
-document.getElementById('editMeal').addEventListener('change',loadEditorFields);
-function saveMeal(){const day=document.getElementById('editDay').value,meal=document.getElementById('editMeal').value;menus[day][meal]=['starter','mainDish','sideDish','dessert'].map(id=>document.getElementById(id).value.trim());saveStore();selectedDay=day;selectedMeal=meal;renderDays();setMeal(meal);alert('Menu enregistré sur cet appareil.')}
-function exportData(){const blob=new Blob([JSON.stringify(menus,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='menus-mon-menu.json';a.click();URL.revokeObjectURL(a.href)}
-function importData(e){const file=e.target.files[0];if(!file)return;const r=new FileReader();r.onload=()=>{try{menus=JSON.parse(r.result);saveStore();renderMeal();alert('Menus importés.')}catch(err){alert('Fichier de menus invalide.')}};r.readAsText(file)}
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
-renderDays();renderMeal();
-</script>
-</body></html>
+const tags=[
+['lentil salad','steak food','green beans food','vanilla dessert'],['duck pate food','chicken couscous','fresh fruit'],['grated zucchini salad','chicken mushroom sauce','white rice food','crepes dessert'],['celery remoulade','shepherd pie food','green salad','cheese food','apple compote'],['endive salad cheese','fried fish fillet','spinach bechamel','chestnut dessert'],['surimi salad','veal patty food','potato gratin food','raspberry fritter'],['pate en croute','roast chicken','baked potatoes','soft cheese','coffee mousse'],
+['soup bowl','ham cheese crepe','cooked pasta','fruit yogurt'],['soup bowl','ravioli pasta','green salad','creme caramel dessert'],['soup bowl','grilled sausages','zucchini saute','fruit cocktail'],['soup bowl','pasta carbonara','pistachio pudding'],['soup bowl','meatballs tomato sauce','couscous semolina','fresh fruit'],['soup bowl','chicken cordon bleu','green bean puree','sweet yogurt'],['watercress soup','ravioli pasta','green salad','vanilla pudding']
+];
+let day=0,meal='midi';
+const days=document.getElementById('days'),cards=document.getElementById('cards');
+week.forEach((d,i)=>{const b=document.createElement('button');b.className='day'+(i===0?' active':'');b.innerHTML=`<span>${d.date}</span>${['①','②','③','④','⑤','⑥','⑦'][i]}`;b.setAttribute('aria-label',d.name);b.onclick=()=>{day=i;render()};days.appendChild(b)});
+document.getElementById('lunch').onclick=()=>{meal='midi';render()};document.getElementById('dinner').onclick=()=>{meal='soir';render()};
+function render(){[...days.children].forEach((b,i)=>b.classList.toggle('active',i===day));document.getElementById('lunch').classList.toggle('active',meal==='midi');document.getElementById('dinner').classList.toggle('active',meal==='soir');document.getElementById('mealHeading').textContent=week[day].name.toUpperCase()+' · '+(meal==='midi'?'MIDI':'SOIR');cards.innerHTML='';const arr=week[day][meal];arr.forEach((name,j)=>{const d=document.createElement('article');d.className='dish';const img=document.createElement('img');const globalIndex=meal==='midi'?day:day+7;const query=tags[globalIndex][j]||'food dish';img.src='https://loremflickr.com/640/420/'+encodeURIComponent(query);img.alt='Photo d’illustration : '+name;img.loading='lazy';img.onerror=()=>{img.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=640&q=80'};const label=document.createElement('div');label.className='name';label.textContent=name;d.append(img,label);cards.append(d)});}
+function speak(){if(!('speechSynthesis'in window)){alert('La lecture vocale n’est pas disponible sur cet appareil.');return}speechSynthesis.cancel();const words=week[day][meal].join('. ');const u=new SpeechSynthesisUtterance(week[day].name+', repas du '+(meal==='midi'?'midi':'soir')+'. '+words);u.lang='fr-FR';u.rate=.78;speechSynthesis.speak(u)}
+document.getElementById('listen').onclick=speak;document.getElementById('home').onclick=()=>{day=0;meal='midi';render();window.scrollTo({top:0,behavior:'smooth'})};render();
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
