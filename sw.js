@@ -1,1 +1,0 @@
-const CACHE='mon-menu-v2';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./manifest.webmanifest']))));self.addEventListener('fetch',e=>{if(e.request.url.includes('loremflickr.com')||e.request.url.includes('images.unsplash.com'))return;e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)))});
