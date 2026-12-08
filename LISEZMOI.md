@@ -19,3 +19,15 @@ Application de menus illustrés avec lecture audio, pour les résidents du Centr
 5. Quelques instants plus tard, tous les appareils affichent les nouveaux menus.
 
 Les photos sont comprises dans le texte copié, réduites automatiquement pour rester légères. Une photo sert pour un plat d'un jour précis.
+
+## Ajouter de vraies photos des plats (méthode simple)
+
+L'application cherche toute seule une photo dans le dossier `photos` pour chaque plat. Si elle n'en trouve pas, elle affiche l'image automatique.
+
+1. Prenez le plat en photo (ou utilisez une photo libre de droits : Wikimedia Commons, Pexels, Unsplash).
+2. Nommez le fichier d'après le plat, en minuscules, sans accents, avec des tirets, et terminez par `.jpg`.
+   Exemples : `steak-hache.jpg`, `haricots-beurre-persilles.jpg`, `liegeois-vanille.jpg`, `salade-de-lentilles-vinaigrette.jpg`.
+3. Sur GitHub : « Add file » → « Upload files », glissez les photos dans le dossier `photos` (écrivez `photos/` devant le nom la première fois pour créer le dossier), puis « Commit changes ».
+4. Dès que le plat apparaît dans un menu, sa photo s'affiche sur tous les appareils.
+
+Conseil : une photo de moins de 300 Ko suffit, l'affichage est en petit format. Une même photo sert chaque fois que le plat revient.

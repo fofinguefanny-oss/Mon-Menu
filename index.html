@@ -58,6 +58,7 @@ button{cursor:pointer}
 .card.on{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent)}
 .lab{font-size:1rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .emo{font-size:5.6rem;line-height:1.1}
+.card img.auto{display:none}
 .card img{width:100%;height:150px;object-fit:cover;border-radius:14px}
 .dish{font-size:1.55rem;font-weight:700;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
 .empty{grid-column:1/-1;text-align:center;padding:36px 12px;font-size:1.6rem;font-weight:700;color:var(--muted)}
@@ -197,6 +198,7 @@ details .panelin{display:flex;flex-direction:column;gap:12px;margin-top:12px}
 var $=function(s){return document.querySelector(s)};
 var esc=function(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
 var norm=function(s){return String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()};
+var slug=function(s){return norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')};
 var cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1)};
 
 var COURSES=[
@@ -309,10 +311,14 @@ function render(){
     grid.innerHTML='<p class="empty"><span class="emo" aria-hidden="true">🍽️</span>Pas de menu pour ce repas</p>';
   }else{
     grid.innerHTML=list.map(function(c){
-      var it=items[c.k],pic=it.img?'<img alt="" src="'+esc(it.img)+'">':'<span class="emo" aria-hidden="true">'+esc(it.e||guess(it.t,c.k))+'</span>';
+      var it=items[c.k],pic=it.img?'<img alt="" src="'+esc(it.img)+'">':'<span class="emo" aria-hidden="true">'+esc(it.e||guess(it.t,c.k))+'</span><img class="auto" alt="" src="photos/'+slug(it.t)+'.jpg">';
       return '<button type="button" class="card" data-k="'+c.k+'" aria-label="'+esc(c.l+' : '+it.t)+'"><span class="lab">'+esc(c.l)+'</span>'+pic+'<span class="dish">'+esc(it.t)+'</span></button>';
     }).join('');
   }
+  grid.querySelectorAll('img.auto').forEach(function(im){
+    im.addEventListener('load',function(){var e=im.previousElementSibling;if(e)e.remove();im.style.display='block'});
+    im.addEventListener('error',function(){im.remove()});
+  });
   $('#ex').hidden=!(m&&m.example&&list.length);
   $('#listen').hidden=!(TTS&&list.length);
 }
