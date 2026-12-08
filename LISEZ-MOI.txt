@@ -1,7 +1,0 @@
-MON MENU – VERSION 2 (semaine Elior du 2 au 8 février 2026)
-
-Cette version ajoute les menus du midi et du soir, la navigation par date, des photos d’illustration et la lecture vocale.
-
-IMPORTANT : les photos chargées par le prototype sont des photos d’illustration provenant d’un service externe et peuvent ne pas représenter exactement le plat. Une connexion Internet est nécessaire pour les afficher. Pour une utilisation finale en établissement, il faudra choisir/valider des photos exactes et les intégrer localement.
-
-Pour mettre à jour GitHub : décompresser l’archive, ouvrir le dépôt mon-menu, supprimer/remplacer les anciens fichiers à la racine en téléversant les nouveaux fichiers, puis Commit changes. Attendre la mise à jour GitHub Pages et actualiser la page. Si l’ancienne version reste affichée, faire un rechargement forcé (Ctrl+F5) ou vider le cache du site.
